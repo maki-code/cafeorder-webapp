@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>カフェモバイルオーダー</title>
+</head>
+
+<body>
+  <div class="container py-5">
+    <h1 class="text-center">カフェモバイルオーダー</h1>
+  </div>
+
+  <div class="card mb-4 shadow-sm ">
+    <div class="card-body">
+      <title for="nickname">ニックネームを入力してね</title>
+      <input type="text" class="form-control" id="nickname" placeholder="名前を入力" >
+    </div>
+  </div>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-dark text-white">
+      ドリンクを選択
+    </div>
+    <div class="card-body">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="drink" id="coffee" value="coffee" checked>
+        <label class="form-check-label" for="coffee">ドリップコーヒー (300円)</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="drink" id="latte" value="latte">
+        <label class="form-check-label" for="latte">カフェラテ (380円)</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="drink" id="caramel" value="caramel" >
+        <label class="form-check-label" for="coffee">キャラメルマキアート (460円 )</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="drink" id="matcha" value="matcha">
+        <label class="form-check-label" for="latte">濃いめ抹茶フラッペ (550円 )</label>  
+   </div> 
+  </div>
+<div class="card mb-4 shadow-sm">
+  <div class="card-body">
+        <label for="size" class="form-label">サイズを選択</label>
+        <select class="form-select" id="size">
+            <option value="0" selected>Rサイズ (追加料金なし)</option>
+            <option value="200">Lサイズ (+200円)</option>
+        </select>
+  </div>
+</div>
+<div class="card mb-4 shadow-sm">
+  <div class="card-header bg-dark text-white">追加のトッピング（複数選択可）</div>
+  <div class="card-body">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="topping_whip" value="60">
+      <label class="form-check-label"  for="topping_whip">ホイップクリーム（+60円）</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="topping_choco" value="80">
+      <label class="form-check-label"  for="topping_choco">ホイップクリームチョコチップ (+80円 )</label>
+    </div>
+  </div>
+</div>
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-dark text-white">フードを選択（複数選択可）</div>
+    <div class="card-body">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="food_donut" value="donut">
+            <label class="form-check-label" for="food_donut">シュガードーナツ (280円 )</label>
+        </div>
+        <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="food_sandwich" value="sandwich">
+                <label class="form-check-label" for="food_sandwich">厚切りホットサンド (520円)</label>
+            </div>
+     </div>
+</div>
+<button type="button" class="btn btn-danger btn-lg w-100 shadow mt-4" onclick="calculateOrder()">注文を確定</button>
+<div id="result-area" class="mt-5 p-4 border rounded bg-white shadow" style="display:none;">
+  <h2 class="tect-center mb-3">注文確認</h2>
+  <div id="result-content"></div>
+</div>
+<script src="script.js"></script>
+</body> 
+</html>
